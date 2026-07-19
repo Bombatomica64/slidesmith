@@ -1,6 +1,6 @@
 ---
 name: slidesmith
-description: Build a striking, presentation-grade HTML slide deck bespoke to its topic — palette, type, and motif derived from the subject, never a reused theme. HTML-first and self-contained; PPTX export only on request. Use when the user wants to create, design, or build a presentation, slide deck, talk, pitch, keynote, or "slides" from a brief, document, thesis, or outline. Trigger: /slidesmith, "make me a presentation/deck", "build slides for X", "turn this into a talk".
+description: Build a striking, presentation-grade HTML slide deck bespoke to its topic — palette, type, and motif derived from the subject, never a reused theme. HTML-first and self-contained; PPTX export only on request. Use when the user wants to create, design, or build a presentation, slide deck, talk, pitch, keynote, or slides from a brief, document, thesis, or outline. Trigger with /slidesmith or phrasings like make me a presentation, build slides for X, or turn this into a talk.
 ---
 
 # Slidesmith
