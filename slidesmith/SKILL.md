@@ -40,7 +40,7 @@ Ask at intake; it sets how hard step 7 works.
 **Showcase (high importance)** — keynote, thesis defense, client pitch, anything that matters. After self-verify, run the **multi-agent polish pipeline**:
 
 1. **Spawn a review panel of parallel subagents on the strongest model** (`opus`; optionally also one on `fable` for creative/taste direction). Send them in a single message so they run concurrently. Each gets the deck's absolute path + `PRODUCT.md` + `DESIGN.md`, applies **one lens**, and returns a ranked, deduplicated list of concrete findings (slide/selector + problem + fix), most-severe first — **critique this deck, do not redesign it.** Each reviewer invokes its skill by name (or reads its `SKILL.md` from the installed skills directory):
-   - **impeccable** (agent `subagent_type: impeccable`) — UX, visual hierarchy, craft, micro-interactions.
+   - **impeccable** (skill / agent) — UX, visual hierarchy, craft, micro-interactions.
    - **design-taste-frontend** — anti-slop / generic-template detection.
    - **high-end-visual-design** — agency-grade type, spacing, shadow, detail.
    - **redesign-existing-projects** — audit + concrete upgrade opportunities on the built deck.
@@ -77,8 +77,9 @@ Open in the browser preview and confirm: every slide reachable via keys/click/wh
 These are **not bundled** with slidesmith — install them once (project- or user-scoped) before the first Showcase run. If any are missing when Showcase starts, install them first, then proceed:
 
 ```
+npx skills add pbakaus/impeccable        # → impeccable (frontend design/critique skill; also usable as subagent_type: impeccable)
 npx skills add Leonxlnx/taste-skill      # → design-taste-frontend, high-end-visual-design, redesign-existing-projects, full-output-enforcement
 npx skills add jamiemill/layers-skills   # → layers-surface, layers-orient, …
 ```
 
-`impeccable` is a built-in Claude Code agent (`subagent_type: impeccable`) — no install needed. If a taste/layers skill can't be installed, the panel still runs with whatever lenses are available (impeccable + methodology-conformance at minimum).
+If a lens can't be installed, the panel still runs with whatever's available (methodology-conformance against `references/design-methodology.md` is always possible with a plain subagent).
